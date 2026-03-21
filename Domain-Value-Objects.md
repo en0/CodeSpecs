@@ -2,7 +2,7 @@
 
 ## Decision
 
-All domain models are frozen dataclasses. They validate their own invariants at construction time via `__post_init__`. They carry no behavior beyond derived properties. They are never marked `@final`.
+All domain value objects are frozen dataclasses. They validate their own invariants at construction time via `__post_init__`. They carry no behavior beyond derived properties. They are never marked `@final`. For domain models with identity, lifecycle, or business behavior (state transitions, business rules), see **Domain-Entities.md**.
 
 ## Why It Matters
 
@@ -12,7 +12,7 @@ Frozen dataclasses solve both problems. Immutability means no spooky action at a
 
 ## Rules
 
-1. **`@dataclass(frozen=True)` for all domain models.** No exceptions. Immutability is not optional.
+1. **`@dataclass(frozen=True)` for all value objects.** No exceptions. Immutability is not optional for value objects.
 
 2. **Validate in `__post_init__`.** If a field has constraints (non-empty, positive, valid range), enforce them at construction. Raise a domain exception or `ValueError` — never let an invalid object exist.
 
@@ -24,7 +24,7 @@ Frozen dataclasses solve both problems. Immutability means no spooky action at a
 
 6. **Enums live in the domain layer alongside value objects.** They're part of the domain vocabulary.
 
-7. **Value objects live in `domain/models.py`.** One file for all value objects in small projects. Split into multiple files within `domain/` when the count warrants it.
+7. **Value objects live in `domain/models.py` by default.** One file for small projects. When the model count grows, convert to a `domain/models/` sub-module with one file per model. Re-export all public types from `__init__.py` so import paths stay the same (`from my_app.domain.models import SearchQuery`). See **Hexagonal-Architecture.md** for the directory layout.
 
 8. **Factory fixtures for testing.** Value objects are constructed via factory fixtures that return callables with sane defaults. Tests override only the fields relevant to the scenario. See **Fixture-Centralized-Construction.md**.
 

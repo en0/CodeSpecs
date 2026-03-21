@@ -22,7 +22,7 @@ More importantly, it keeps test methods focused on what they're actually testing
 
 5. **Scope determines placement.** If a fixture is used across multiple test files, it goes in `conftest.py`. If it's only used within one file, it stays local to that file.
 
-6. **Factory fixtures are for value objects, not units under test.** Value objects (domain models) use factory fixtures that return callables — `make_search_query(limit=10)`. Units under test (use cases, adapters, clients) use direct fixtures that return the constructed object.
+6. **Factory fixtures are for value objects and entities, not units under test.** Domain models (value objects and entities) use factory fixtures that return callables — `make_search_query(limit=10)`. Units under test (use cases, adapters, clients) use direct fixtures that return the constructed object.
 
 ## Examples
 

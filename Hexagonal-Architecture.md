@@ -27,8 +27,8 @@ Frameworks and libraries have different organizational needs and are not the foc
 Pure business logic. Zero external dependencies — no frameworks, no I/O, no third-party libraries.
 
 Contains:
-- Value objects (frozen dataclasses)
-- Domain entities — frozen dataclasses with methods that enforce business rules (state transitions, validation) and return new instances. Business logic lives on the object that owns the state.
+- Value objects (frozen dataclasses) — see **Domain-Value-Objects.md**
+- Domain entities — dataclasses with identity, lifecycle, and business behavior (state transitions, validation). Immutability preferred but not required. See **Domain-Entities.md**
 - Domain exceptions
 - Enums and type definitions
 
@@ -93,7 +93,7 @@ src/package_name/
 ├── server.py | main.py | cli.py    # composition root (name varies by app type)
 ├── domain/
 │   ├── __init__.py
-│   ├── models.py                    # value objects, enums
+│   ├── models.py                    # value objects, entities, enums
 │   └── exceptions.py                # domain exception hierarchy
 ├── application/
 │   ├── __init__.py
@@ -107,6 +107,24 @@ src/package_name/
     ├── config_loader.py             # outbound: reads configuration
     └── mcp_tools.py | cli.py        # inbound: translates external input
 ```
+
+### Small project with many models
+
+When `models.py` grows too large, convert to a sub-module. One file per model, `__init__.py` re-exports all public types so import paths don't change.
+
+```
+src/package_name/
+├── domain/
+│   ├── __init__.py
+│   ├── models/
+│   │   ├── __init__.py              # re-exports: from .todo_item import TodoItem, etc.
+│   │   ├── todo_item.py             # one model per file
+│   │   ├── search_query.py
+│   │   └── job_info.py
+│   └── exceptions.py
+```
+
+Consumers still import `from my_app.domain.models import TodoItem` — the split is invisible to the rest of the codebase.
 
 ### Larger project (subdivided)
 

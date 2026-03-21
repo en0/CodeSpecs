@@ -20,7 +20,7 @@ Type annotations are a contract. Strict checking on source code catches mismatch
 
 ### @final
 
-3. **Mark stateful classes `@final`.** Use cases, adapters, and any class that holds state and is not designed for extension gets `@final`. This communicates "use this, don't subclass it."
+3. **Mark stateful classes `@final`.** Use cases, adapters, mutable domain entities, and any class that holds state and is not designed for extension gets `@final`. This communicates "use this, don't subclass it."
 
 ### @override
 
